@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/btnSelectImage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="选择图片" />
+
+            <Button
+                android:id="@+id/btnSelectOutput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="选择输出目录" />
+
+            <EditText
+                android:id="@+id/etKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="e79465cfbbimgkcusimcuekd3b066a6e"
+                android:hint="输入加密密钥（16/24/32字符）" />
+
+            <EditText
+                android:id="@+id/etIv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="输入IV向量（16字符）" />
+
+            <EditText
+                android:id="@+id/input_pic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="/storage/emulated/0/mt2/ppppp/"
+                android:hint="输入加密图片路径" />
+            <EditText
+                android:id="@+id/output_pic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="/storage/emulated/0/mt2/document/"
+                android:hint="输入加密图片路径" />
+            <Button
+                android:id="@+id/btnEncrypt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:enabled="true"
+                android:text="加密图片" />
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textIsSelectable="true"
+                android:text="状态：等待操作" />
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
+
+            <EditText
+                android:id="@+id/input_video"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="/storage/emulated/0/video.mp4"
+                android:hint="输入选择文件路径" />
+            <EditText
+                android:id="@+id/output_video"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="/storage/emulated/0/mt2/hls_output"
+                android:hint="输入输出视频文件路径" />
+            <Button
+                android:id="@+id/btnqie"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="视频切片" />
+            <EditText
+                android:id="@+id/input_cmd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="-i '/storage/emulated/0/public.mkv' -c:v libx264 -profile:v baseline -level 3.1 -pix_fmt yuv420p -c:a aac -ac 2 -ar 44100 -f hls -hls_time 10 -hls_list_size 0 -hls_segment_filename '/storage/emulated/0/mt2/hls_output/mkv//segment%03d.ts' -hls_key_info_file '/storage/emulated/0/mt2/hls_output/mkv//keyinfo.keyinfo' -force_key_frames 'expr:gte(t,n_forced*10)' -g 300 '/storage/emulated/0/mt2/hls_output/mkv//playlist.m3u8'"
+                android:hint="输入ffmpeg命令代码" />
+            <Button
+                android:id="@+id/btnffmpeg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="运行ffmpeg" />
+            <EditText
+                android:id="@+id/input_url"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="http://210.16.164.53:8080/nby/m3u8/getM3u8?name=jx.91by.top&amp;time=1764234357281&amp;url=NBY-16e34b7865bf6fc93d4a87d01db4cd33.m3u8"
+                android:hint="输入url地址" />
+            <Button
+                android:id="@+id/player"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="播放M3U8" />
+
+            <EditText
+                android:id="@+id/input_xortext"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="ᕕᔌᕚᕗᕞᕋᔌᔔᔜᔂᔌᕞᕏᕉᕋᕠᕁᔌᔔᔝᔂᔌᕞᕏᕉᕋᕽᕇᕔᕋᔌᔔᔜᔞᕓ"
+                android:hint="输入xor加密文本" />
+            <EditText
+                android:id="@+id/input_xor_key"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="202030"
+                android:hint="输入xor密钥" />
+            <Button
+                android:id="@+id/btn_xor_e"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="xor加码" />
+
+            <Button
+                android:id="@+id/btn_xor_d"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="xor解码" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>
